@@ -1,0 +1,15 @@
+{% extends "base_layout.html" %}
+{% block title %}Login{% endblock title %}
+{% block content %}
+<main>
+    <div class="article__detail">
+        <h1>Login</h1>
+        
+        <form class="form" action="/accounts/login/" method="post">
+            {% csrf_token %}
+            {{ form }}
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</main>
+{% endblock content %}

@@ -1,0 +1,16 @@
+{% extends "base_layout.html" %}
+{% load static %}
+
+{% block title %}{{ article.title }}{% endblock title %}
+
+{% block content %}
+<main>
+    <div class="article__detail">
+        <h1>{{ article.title }}</h1>
+        <p>{{ article.body|safe }}</p>
+        {% if article.thumbnail %}
+            <img src="{{ article.thumbnail.url }}" alt="{{ article.title }}" class="article-img-bottom">
+        {% endif %}
+    </div>
+</main>
+{% endblock content %}
